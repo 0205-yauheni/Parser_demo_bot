@@ -34,7 +34,7 @@ def get_fallback_ads(query: str, max_price: int) -> list[dict]:
             "title": titles[i],
             "price": prices[i],
             "city": random.choice(cities),
-            "link": f"https://kufar.by{query.replace(' ', '%20')}",
+            "link": f"https://kufar.by{query.replace(' ', '+')}",
             "is_demo": True  # Метка, что данные взяты из демо-резерва из-за IP сервера
         })
     return fallback_results
