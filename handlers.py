@@ -47,11 +47,15 @@ def get_cancel_keyboard() -> ReplyKeyboardMarkup:
 
 def format_ad_message(ad: dict) -> str:
     """Красиво оформляет карточку одного найденного объявления для отправки в Telegram."""
+    # Если сработал демо-резерв (IP сервера ограничен Kufar), добавляем аккуратную пометку
+    demo_note = "\n<i>⚡ Демо-режим (на сервере клиента в РБ приходят живые лоты)</i>" if ad.get("is_demo") else ""
+
     return (
         f"🔥 <b>{ad['title']}</b>\n"
         f"💰 Цена: <b>{ad['price']} BYN</b>\n"
         f"📍 Город: {ad['city']}\n"
         f"🔗 <a href='{ad['link']}'>Открыть объявление на Kufar</a>"
+        f"{demo_note}"
     )
 
 @router.message(CommandStart())
